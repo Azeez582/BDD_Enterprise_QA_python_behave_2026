@@ -1,0 +1,9 @@
+pytest
+parse
+parse_type
+allure-behave
+behave-html-formatter
+keyring
+playwright
+greenlet
+behave
