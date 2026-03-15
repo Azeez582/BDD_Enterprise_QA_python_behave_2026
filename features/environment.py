@@ -1,6 +1,8 @@
 from playwright.sync_api import sync_playwright
 import json
 import os
+from utils.config import Config
+
 
 
 # ----------------------------
@@ -38,7 +40,14 @@ def before_all(context):
     context.app_url = "https://the-internet.herokuapp.com"
     context.app_login_url = context.app_url + "/login"
 
+    #utils
+    context.config = Config()
 
+    context.app_url = context.config.get("base_url")
+    context.app_login_url = (
+        context.app_url +
+        context.config.get("login_path")
+    )
 # ----------------------------
 # BEFORE FEATURE
 # ----------------------------

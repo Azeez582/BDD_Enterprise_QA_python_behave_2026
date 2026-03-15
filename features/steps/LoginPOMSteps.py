@@ -1,23 +1,21 @@
 from behave import given, when
-from pages.login_page import LoginPage
-
+from actions.login_actions import LoginActions
+from utils.credential_manager import CredentialManager
 
 @given("user opens login page using pom")
 def step_open(context):
 
-    login = LoginPage(context.page)
+    actions = LoginActions(context.page)
 
-    login.open(context.app_login_url)
+    actions.open_login(context.app_login_url)
 
 
-@when('user logs in using pom "{user_key}"')
-def step_login(context, user_key):
+@when("user logs in with saved credential")
+def step_login(context):
 
-    user = context.testdata[user_key]
+    user = CredentialManager.get_username()
+    pwd = CredentialManager.get_password()
 
-    login = LoginPage(context.page)
+    actions = LoginActions(context.page)
 
-    login.login(
-        user["username"],
-        user["password"]
-    )
+    actions.login_with_user(user, pwd)
